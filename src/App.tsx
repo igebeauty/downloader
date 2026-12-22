@@ -88,24 +88,28 @@ export default function App() {
     }
   }, [accent]);
 
+  const safeJson = async (res: Response) => {
+    const ct = res.headers.get('content-type') || '';
+    if (!res.ok || !ct.includes('application/json')) return null;
+    return res.json();
+  };
+
   const fetchEngineAndReleases = useCallback(async () => {
     try {
       const [engRes, relRes] = await Promise.all([fetch('/api/engine/status'), fetch('/api/releases')]);
-      if (engRes.ok) setCapabilities(await engRes.json());
-      if (relRes.ok) {
-        const data = await relRes.json();
-        setReleases(data.files || []);
-      }
+      const engData = await safeJson(engRes);
+      if (engData) setCapabilities(engData);
+      const relData = await safeJson(relRes);
+      if (relData) setReleases(relData.files || []);
     } catch {
-      // silent
+      // silent when running statically (e.g. GitHub Pages)
     }
   }, []);
 
   const fetchQueue = useCallback(async () => {
     try {
-      const res = await fetch('/api/queue');
-      if (res.ok) {
-        const data = await res.json();
+      const data = await safeJson(await fetch('/api/queue'));
+      if (data) {
         setJobs(data.jobs || []);
         setMaxConcurrent(data.maxConcurrent || 3);
       }
@@ -116,11 +120,8 @@ export default function App() {
 
   const fetchSubscriptions = useCallback(async () => {
     try {
-      const res = await fetch('/api/subscriptions');
-      if (res.ok) {
-        const data = await res.json();
-        setSubscriptions(data.subscriptions || []);
-      }
+      const data = await safeJson(await fetch('/api/subscriptions'));
+      if (data) setSubscriptions(data.subscriptions || []);
     } catch {
       // silent
     }
@@ -128,11 +129,8 @@ export default function App() {
 
   const fetchCookies = useCallback(async () => {
     try {
-      const res = await fetch('/api/cookies');
-      if (res.ok) {
-        const data = await res.json();
-        setCookies(data.profiles || []);
-      }
+      const data = await safeJson(await fetch('/api/cookies'));
+      if (data) setCookies(data.profiles || []);
     } catch {
       // silent
     }

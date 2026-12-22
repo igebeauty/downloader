@@ -73,6 +73,7 @@ Multi-platform open-source video, audio, and FFmpeg media workstation combining 
 ## 5. Building Locally
 
 - **Web Server**: `npm install && npm run build && npm start`
+- **GitHub Pages (Static UI)**: Push to `main` and set **Settings → Pages → Source: GitHub Actions** (uses `.github/workflows/deploy-pages.yml` and relative `./` Vite asset paths).
 - **Android Debug / Release / Play Store AAB / F-Droid (`/android-app`, API 36)**:
   - `cd android-app && bash build-release.sh debug` (Debug APK)
   - `cd android-app && bash build-release.sh apk` (Release APK)

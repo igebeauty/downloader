@@ -30,7 +30,7 @@ export const PlatformLogo: React.FC<PlatformLogoProps> = ({ platform, size = 20,
   const safeId: PlatformId = LABELS[platform] ? platform : 'generic';
   return (
     <img
-      src={`/logos/${safeId}.svg`}
+      src={`${import.meta.env.BASE_URL}logos/${safeId}.svg`}
       alt={`${LABELS[safeId]} logo`}
       width={size}
       height={size}
