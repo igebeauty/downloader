@@ -1,0 +1,6 @@
+{
+  "name": "OmniDownloader",
+  "description": "Multi-platform open-source video, audio, and FFmpeg media workstation powered by yt-dlp, FFmpeg, and aria2c.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

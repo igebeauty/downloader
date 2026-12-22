@@ -1,0 +1,28 @@
+Categories:
+  - Multimedia
+  - Internet
+License: GPL-3.0-or-later
+AuthorName: OmniDownloader Contributors
+WebSite: https://github.com/your-org/omnidownloader
+SourceCode: https://github.com/your-org/omnidownloader
+IssueTracker: https://github.com/your-org/omnidownloader/issues
+Changelog: https://github.com/your-org/omnidownloader/releases
+
+AutoName: OmniDownloader
+
+RepoType: git
+Repo: https://github.com/your-org/omnidownloader.git
+
+Builds:
+  - versionName: 1.0.0
+    versionCode: 1
+    commit: v1.0.0
+    subdir: android-app/app
+    gradle:
+      - yes
+    prebuild: sed -i -e '/signingConfigs/,/}/d' build.gradle.kts || true
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: 1.0.0
+CurrentVersionCode: 1

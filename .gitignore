@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.omni-data/
+build-appimage/
+android/.gradle/
+android/local.properties
+*.log

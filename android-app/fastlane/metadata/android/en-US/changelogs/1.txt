@@ -1,0 +1,7 @@
+Initial release (v1.0.0):
+- Target Android API 36 (minSdk 24, compileSdk 36, targetSdk 36)
+- Offline yt-dlp, FFmpeg, and aria2c bundled engine
+- Instant URL grab, local file conversion, Archive subscriptions, and Terminal
+- Optional lossless post-download and post-conversion metadata editor
+- Material You dynamic theming with dark/light modes and monochrome launcher icon
+- F-Droid reproducible build configuration (dependency metadata blob disabled)

@@ -1,0 +1,3 @@
+-keep class com.yausername.** { *; }
+-dontwarn com.yausername.**
+-keepattributes *Annotation*

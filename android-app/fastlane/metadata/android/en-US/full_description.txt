@@ -1,0 +1,18 @@
+OmniDownloader is a fast, open-source, privacy-first media downloader and FFmpeg converter built for Android with Material You (Material 3) dynamic theming.
+
+Everything runs directly on your device with no ads, no tracking, and no third-party relay servers. Powered by embedded yt-dlp, FFmpeg, and aria2c, OmniDownloader handles both online media links and local file conversions completely offline.
+
+Key features:
+- Paste URL or share directly from your browser/apps via the Android share sheet
+- Supports 1700+ sites via auto-updatable yt-dlp (YouTube, Rumble, BitChute, Facebook, TikTok, Vimeo, SoundCloud, PeerTube, and more)
+- Local video and audio transcoding with FFmpeg (MP4, MKV, WebM, MP3, M4A, FLAC, OPUS, WAV, Animated GIF)
+- Optional post-download and post-conversion metadata editor (Title, Artist, Album, Genre, Year, Track, Comment) using lossless FFmpeg stream copy
+- SponsorBlock segment removal, time-range trimming, custom filename templates, and custom FFmpeg arguments
+- Multi-connection acceleration with aria2c
+- Channel and playlist Archive tab with blank-slate privacy
+- On-device Netscape cookies.txt vault excluded from cloud backups
+- Built-in offline engine terminal for running yt-dlp, FFmpeg, and aria2c commands
+- Material You dynamic colors, light/dark mode, and adaptive monochrome icon
+- Playable MP3/media validation with proper ID3v2.3 tags and faststart MP4 headers
+
+Open source under GPL-3.0-or-later.
